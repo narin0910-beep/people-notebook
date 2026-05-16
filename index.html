@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>인물 카드 노트</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">People Notebook</p>
+          <h1>인물 카드</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="toggleEditButton" class="btn btn-primary" type="button" aria-pressed="false">편집 활성화</button>
+          <button id="saveButton" class="btn btn-accent" type="button" disabled>저장</button>
+        </div>
+      </header>
+
+      <p id="modeBanner" class="mode-banner" aria-live="polite"></p>
+
+      <main class="layout">
+        <section class="card profile-overview">
+          <div class="avatar-wrap">
+            <img id="photoPreview" class="avatar" alt="프로필 사진" />
+            <label for="photoInput" class="photo-input-label">사진 변경</label>
+            <input id="photoInput" type="file" accept="image/*" />
+          </div>
+
+          <div class="overview-fields">
+            <label>이름<input data-field="name" type="text" /></label>
+            <label>호칭<input data-field="title" type="text" /></label>
+            <label>생일<input id="birthdayInput" data-field="birthday" type="date" /></label>
+            <label>나이<input id="ageInput" data-field="age" type="number" min="0" /></label>
+            <label>직업<input data-field="job" type="text" /></label>
+            <label>나와의 관계<input data-field="relationship" type="text" /></label>
+            <label>처음 만난 날<input data-field="firstMet" type="date" /></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>연락처</h2>
+          <div class="form-grid two">
+            <label>전화번호<input data-field="phone" type="tel" /></label>
+            <label>이메일<input data-field="email" type="email" /></label>
+            <label>슬랙<input data-field="slack" type="text" /></label>
+          </div>
+
+          <div class="dynamic-head">
+            <h3>기타 연락처</h3>
+            <button id="addContactButton" class="btn btn-secondary" type="button">+ 추가</button>
+          </div>
+          <div id="otherContacts" class="stack"></div>
+        </section>
+
+        <section class="card">
+          <details id="companyDetails">
+            <summary>회사/조직 정보 (필요할 때 열기)</summary>
+            <div class="form-grid two nested">
+              <label>직급<input data-field="position" type="text" /></label>
+              <label>회사명<input data-field="company" type="text" /></label>
+              <label>팀명<input data-field="team" type="text" /></label>
+            </div>
+          </details>
+        </section>
+
+        <section class="card">
+          <h2>성격 & 메모</h2>
+          <div class="vertical-stack">
+            <label>MBTI 키워드 (중복 선택)
+              <div id="mbtiKeywords" class="mbti-list"></div>
+            </label>
+            <label>성격 키워드 태그(쉼표로 구분)
+              <input data-field="personalityTags" type="text" placeholder="예: 사려깊음, 실행력, 유머" />
+            </label>
+            <label>성격 분석 메모
+              <textarea data-field="personalityMemo" rows="4"></textarea>
+            </label>
+            <label>주의할 점
+              <textarea data-field="caution" rows="4"></textarea>
+            </label>
+            <label>자유 메모
+              <textarea data-field="memo" rows="6"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="card likes-card">
+          <div class="likes-head">
+            <h2>호불호 / 취향</h2>
+            <button id="openPreferences" class="btn btn-secondary" type="button">상세 열기</button>
+          </div>
+          <p class="hint">음식, 커피, 못 먹는 것, 음악 취향 및 추가 항목은 상세 페이지에서 관리할 수 있습니다.</p>
+          <div id="preferencesSummary" class="chips"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="preferencesModal" class="modal" aria-hidden="true" role="dialog" aria-label="호불호 상세">
+      <div class="modal-panel">
+        <header>
+          <h3>호불호 / 취향 상세</h3>
+          <button id="closePreferences" class="icon-btn" type="button" aria-label="닫기">✕</button>
+        </header>
+        <div class="form-grid">
+          <label>좋아하는 음식<input data-pref="favoriteFood" type="text" /></label>
+          <label>커피 취향<input data-pref="coffee" type="text" /></label>
+          <label>못 먹는 것<input data-pref="cannotEat" type="text" /></label>
+          <label>음악 취향<input data-pref="music" type="text" /></label>
+          <label>추가 항목 (한 줄에 하나씩)
+            <textarea data-pref="extra" rows="6" placeholder="예: 아침형 인간\n운동: 러닝"></textarea>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <template id="viewTemplate">
+      <span class="chip"></span>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
